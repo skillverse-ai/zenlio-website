@@ -4,13 +4,7 @@ import { motion } from "framer-motion";
 import { MonitorSmartphone, DatabaseZap, Bot, Filter, Sparkles, Server, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-import { AnimatedBrowser } from "./animations/AnimatedBrowser";
-import { AnimatedAI } from "./animations/AnimatedAI";
-import { AnimatedWorkflow } from "./animations/AnimatedWorkflow";
-import { AnimatedSearch } from "./animations/AnimatedSearch";
-import { AnimatedDeployment } from "./animations/AnimatedDeployment";
-import { AnimatedMonitoring } from "./animations/AnimatedMonitoring";
-
+// Animated components removed as per user request
 const Noise = () => (
   <div
     className="absolute inset-0 w-full h-full opacity-[0.03] mix-blend-overlay pointer-events-none"
@@ -27,9 +21,14 @@ const services = [
     features: [
       "Turn traffic into booked calls instantly with load speeds that eliminate bounce rates."
     ],
-    icon: MonitorSmartphone,
-    className: "md:col-span-2 md:row-span-2 min-h-[400px]",
-    visual: <AnimatedBrowser />,
+    className: "md:col-span-3 min-h-[300px] lg:min-h-[400px]",
+    visual: (
+      <img 
+        src="/images/website-laptop.webp" 
+        alt="Website Design Laptop" 
+        className="w-full h-full object-contain object-top scale-[1.06] -translate-y-6 opacity-80" 
+      />
+    )
   },
   {
     title: "AI Automation & Workflows",
@@ -37,9 +36,18 @@ const services = [
     features: [
       "Never miss a lead again with instant routing, recovering lost hours every single week."
     ],
-    icon: DatabaseZap,
-    className: "md:col-span-1 md:row-span-1 min-h-[280px]",
-    visual: <AnimatedWorkflow />,
+    className: "md:col-span-3 min-h-[300px] lg:min-h-[400px]",
+    visual: (
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="w-full h-full object-contain object-top scale-105 -translate-y-6 opacity-80"
+      >
+        <source src="/videos/Integrations_Staggered_202608131740_gwr_video_mvp.mp4" type="video/mp4" />
+      </video>
+    )
   },
   {
     title: "Website & AI Automation",
@@ -47,17 +55,33 @@ const services = [
     features: [
       "Create a single source of truth for client data while automating onboarding and fulfillment."
     ],
-    icon: Bot,
-    className: "md:col-span-1 md:row-span-1 min-h-[280px]",
-    visual: <AnimatedAI />,
+    className: "md:col-span-2 min-h-[400px] lg:min-h-[450px]",
+    visual: (
+      <img 
+        src="/images/website-and-auto.webp" 
+        alt="Website and AI Automation Dashboard" 
+        className="w-full h-full object-contain object-top scale-105 opacity-80" 
+      />
+    )
   },
   {
     title: "SEO / Google",
     description: "Get found on Google. We improve your search visibility to drive organic, high-intent traffic.",
-    features: [],
-    icon: Search,
-    className: "md:col-span-1 md:row-span-1 min-h-[280px]",
-    visual: <AnimatedSearch />,
+    features: [
+      "Dominate search rankings and capture high-intent leads passively."
+    ],
+    className: "md:col-span-2 min-h-[400px] lg:min-h-[450px]",
+    visual: (
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="w-full h-full object-cover object-center scale-[1.25] -translate-y-16 opacity-80"
+      >
+        <source src="/videos/search_(1)_20260813101855.mp4" type="video/mp4" />
+      </video>
+    )
   },
   {
     title: "Custom Solutions",
@@ -65,9 +89,18 @@ const services = [
     features: [
       "Solve highly specific bottlenecks with scalable architecture built for rapid growth."
     ],
-    icon: Sparkles,
-    className: "md:col-span-2 md:row-span-1 min-h-[280px]",
-    visual: <AnimatedMonitoring />,
+    className: "md:col-span-2 min-h-[400px] lg:min-h-[450px]",
+    visual: (
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="w-full h-full object-cover object-center scale-[1.25] -translate-y-20 opacity-80"
+      >
+        <source src="/videos/custom_20260812174233.mp4" type="video/mp4" />
+      </video>
+    )
   },
 ];
 
@@ -75,7 +108,7 @@ export function Services() {
   return (
     <section className="w-full bg-background py-24 border-b border-border">
       <div className="container px-4 md:px-6 mx-auto">
-        
+
         <div className="flex flex-col space-y-4 mb-20 max-w-4xl mx-auto md:text-left text-center">
           <div>
             <div className="inline-flex items-center text-sm font-bold text-primary tracking-widest uppercase">
@@ -91,36 +124,38 @@ export function Services() {
         </div>
 
         {/* Premium Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl mx-auto auto-rows-min">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-[25px] max-w-6xl mx-auto auto-rows-min">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.8, y: 20 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              whileHover={{ scale: 1.02, transition: { type: "spring", stiffness: 300, damping: 20 } }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.6, type: "spring", bounce: 0.4, delay: index * 0.1 }}
               className={cn(
-                "group relative overflow-hidden rounded-[15px] bg-neutral-950 border border-white/5 flex flex-col hover:border-white/10 transition-colors shadow-2xl",
+                "group relative overflow-hidden rounded-[15px] bg-[#171717] border border-[#29292d] flex flex-col hover:border-[#3a3a40] transition-colors shadow-[inset_-1px_-3px_4px_rgba(0,0,0,0.3),0px_3px_4px_3px_rgba(0,0,0,0.3)]",
                 service.className
               )}
             >
-              <Noise />
-              
-              {/* Visual Area */}
-              <div className="relative w-full flex-1 min-h-[140px] p-2 md:p-4 pb-0 z-10">
-                <div className="relative w-full h-full overflow-hidden rounded-[8px] bg-[#050505] border border-white/5 ring-1 ring-white/5 shadow-inner">
+              {/* Background Visual */}
+              {service.visual && (
+                <div className="absolute inset-0 z-0">
                   {service.visual}
-                  <div className="absolute inset-0 shadow-[inset_0_0_40px_rgba(0,0,0,0.9)] pointer-events-none" />
                 </div>
-              </div>
-              
+              )}
+
+              {/* Gradient Mask for Text Readability */}
+              {service.visual && (
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717] from-[-5%] via-[#171717]/80 via-[35%] to-transparent to-[70%] z-10 pointer-events-none" />
+              )}
+
+              <Noise />
+
               {/* Content Area */}
-              <div className="relative p-6 md:p-8 z-20 mt-auto bg-gradient-to-t from-neutral-950 via-neutral-950 to-transparent">
-                <h3 className="text-2xl font-bold text-neutral-100 mb-2">{service.title}</h3>
-                <p className="text-neutral-400 leading-relaxed text-sm md:text-base mb-4">
-                  {service.description}
-                </p>
-                
+              <div className="relative p-6 md:p-8 z-20 mt-auto bg-gradient-to-t from-[#171717] via-[#171717] to-transparent">
+                <h3 className="text-2xl font-bold text-neutral-100 mb-4">{service.title}</h3>
+
                 {service.features.length > 0 && (
                   <ul className="space-y-2 mb-6">
                     {service.features.map((feature, i) => (
@@ -133,7 +168,7 @@ export function Services() {
                     ))}
                   </ul>
                 )}
-                
+
                 {service.features.length > 0 && (
                   <div className="inline-flex items-center text-xs font-bold tracking-widest text-primary uppercase group-hover:text-white transition-colors cursor-pointer mt-auto">
                     EXPLORE SPECS <span className="ml-2">→</span>
