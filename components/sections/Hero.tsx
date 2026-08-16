@@ -1,78 +1,130 @@
 "use client";
 
+import { useRef } from "react";
+
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { motion, useInView } from "framer-motion";
+import TextAnimation from "@/components/ui/scroll-text";
 import {
-  FaReact, FaAws, FaDocker, FaNodeJs, FaGithub,
-  FaTwitter, FaLinkedin, FaInstagram, FaGoogle, FaApple
+  FaReact, FaSlack, FaWhatsapp, FaGoogle, FaInstagram, FaLinkedin
 } from "react-icons/fa";
 import {
-  SiNextdotjs, SiVercel, SiRedux, SiTypescript, SiFacebook
+  SiN8N, SiNextdotjs, SiWebflow, SiFramer, SiSupabase, SiHubspot
 } from "react-icons/si";
-
-const fallbackUrls = [
-  "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg",
-  "https://upload.wikimedia.org/wikipedia/commons/9/96/Among_Us_icon.png"
-];
+import { RiOpenaiFill } from "react-icons/ri";
 
 const iconConfigs = [
+  { Icon: SiN8N, color: "#FF6D5A" },
+  { Icon: RiOpenaiFill, color: "#000000" },
   { Icon: FaReact, color: "#61DAFB" },
-  { Icon: FaAws, color: "#FF9900" },
-  { Icon: FaDocker, color: "#2496ED" },
-  { Icon: FaNodeJs, color: "#339933" },
   { Icon: SiNextdotjs, color: "#000000" },
-  { Icon: SiVercel, color: "#000000" },
-  { Icon: SiRedux, color: "#764ABC" },
-  { Icon: SiTypescript, color: "#3178C6" },
-  { Icon: FaGithub, color: "#181717" },
-  { Icon: FaTwitter, color: "#1DA1F2" },
-  { Icon: FaLinkedin, color: "#0077B5" },
-  { Icon: FaInstagram, color: "#E1306C" },
+  { Icon: SiWebflow, color: "#4353FF" },
+  { Icon: SiFramer, color: "#0055FF" },
+  { Icon: SiSupabase, color: "#3ECF8E" },
+  { Icon: SiHubspot, color: "#FF7A59" },
+  { Icon: FaSlack, color: "#E01E5A" },
+  { Icon: FaWhatsapp, color: "#25D366" },
   { Icon: FaGoogle, color: "#DB4437" },
-  { Icon: FaApple, color: "#000000" },
-  { Icon: SiFacebook, color: "#1877F2" },
-  { Icon: null, img: fallbackUrls[0] },
-  { Icon: null, img: fallbackUrls[1] },
+  { Icon: FaInstagram, color: "#E1306C" },
+  { Icon: FaLinkedin, color: "#0077B5" }
 ];
 
 export function Hero() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  // Keep the animation mounted while near the viewport
+  const isInView = useInView(sectionRef, { margin: "400px" });
+
   const orbitCount = 3;
   const orbitGap = 12; // rem between orbits
   const iconsPerOrbit = Math.ceil(iconConfigs.length / orbitCount);
 
   return (
-    <section className="relative w-full overflow-hidden bg-background text-foreground pt-20 lg:pt-32 pb-10 min-h-[800px]">
+    <section ref={sectionRef} className="relative w-full overflow-hidden bg-background text-foreground pt-20 lg:pt-32 pb-10 min-h-[800px]">
       <div className="container px-4 md:px-6 mx-auto flex flex-col lg:flex-row justify-between relative z-10">
 
         {/* Left side: Heading and Text */}
         <div className="w-full lg:w-1/2 flex flex-col space-y-8">
           <div className="space-y-4">
-            <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground">
-              Website + Automation Agency
-            </span>
-            <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-7xl/none text-foreground">
+            <motion.div
+              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              whileInView={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+              style={{ willChange: "filter, transform, opacity" }}
+              viewport={{ amount: 0.3 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="text-xs font-medium tracking-widest uppercase text-muted-foreground"
+            >
+              SCALE YOUR BUSINESS WITH US
+            </motion.div>
+            <motion.h1 
+              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              whileInView={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+              style={{ willChange: "filter, transform, opacity" }}
+              viewport={{ amount: 0.3 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-7xl/none text-foreground"
+            >
               We build the systems that let your business <span className="text-primary">run itself.</span>
-            </h1>
-            <p className="max-w-[600px] text-muted-foreground md:text-xl leading-relaxed">
-              Outcome-focused automation and high-performance design for small teams ready to scale without expanding headcount.
-            </p>
+            </motion.h1>
+            <TextAnimation
+              as="p"
+              text="Outcome-focused automation and high-performance design for small teams ready to scale without expanding headcount."
+              classname="max-w-[600px] text-muted-foreground md:text-xl leading-relaxed normal-case"
+              direction="up"
+            />
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="w-full sm:w-auto">
-              Book a Free Strategy Call
-            </Button>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
-              See Our Work
-            </Button>
-          </div>
+          <motion.div 
+            initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+            whileInView={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+            style={{ willChange: "filter, transform, opacity" }}
+            viewport={{ amount: 0.3 }}
+            transition={{ duration: 0.4, delay: 0.2, ease: 'easeOut' }}
+            className="flex flex-col sm:flex-row gap-4"
+          >
+            <Link href="/contact" className="w-full sm:w-auto">
+              <Button size="lg" className="w-full">
+                Book a Free Strategy Call
+              </Button>
+            </Link>
+            <Link href="/#pricing" className="w-full sm:w-auto">
+              <Button variant="outline" size="lg" className="w-full">
+                See Our Pricing
+              </Button>
+            </Link>
+          </motion.div>
 
           <div className="pt-8 border-t border-border">
-            <p className="text-sm font-medium text-foreground mb-1">
-              BUILT FOR SERVICE PROFESSIONALS
-            </p>
-            <p className="text-sm text-muted-foreground">
+            <motion.p
+              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              whileInView={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+              style={{ willChange: "filter, transform, opacity" }}
+              viewport={{ amount: 0.3 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="text-sm font-bold text-foreground mb-1 uppercase tracking-widest"
+            >
+              WHERE WE BUILD SYSTEMS THAT GROW
+            </motion.p>
+            <motion.p
+              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              whileInView={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+              style={{ willChange: "filter, transform, opacity" }}
+              viewport={{ amount: 0.3 }}
+              transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
+              className="text-sm text-muted-foreground normal-case mt-2"
+            >
+              For businesses that depend on leads, clients and consistent follow-through.
+            </motion.p>
+            <motion.p
+              initial={{ filter: 'blur(10px)', opacity: 0, y: 20 }}
+              whileInView={{ filter: 'blur(0px)', opacity: 1, y: 0 }}
+              style={{ willChange: "filter, transform, opacity" }}
+              viewport={{ amount: 0.3 }}
+              transition={{ duration: 0.4, ease: 'easeOut', delay: 0.2 }}
+              className="text-sm text-muted-foreground normal-case mt-1"
+            >
               Dental clinics, real estate agencies, architects, interior designers & law firms.
-            </p>
+            </motion.p>
           </div>
         </div>
       </div>
@@ -83,58 +135,58 @@ export function Hero() {
         <div className="relative w-[50rem] h-[50rem] lg:w-[65rem] lg:h-[65rem] translate-x-[25%] lg:translate-x-[50%] flex items-center justify-center">
 
           {/* Center Circle */}
-          <div className="relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full bg-primary text-primary-foreground shadow-2xl">
-            <span className="font-heading font-bold text-2xl text-center leading-tight">Zenlio<br />OS</span>
+          <div className="relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-full bg-primary text-primary-foreground shadow-2xl overflow-hidden">
+            <span className="absolute left-1 top-1/2 -translate-y-1/2 -rotate-90 font-[family-name:var(--font-new-order)] font-bold text-3xl tracking-tight text-primary-foreground/90 origin-center">
+              Zenlio
+            </span>
           </div>
 
-          {/* Generate Orbits */}
-          {[...Array(orbitCount)].map((_, orbitIdx) => {
-            const size = `${20 + orbitGap * (orbitIdx + 1)}rem`; // equal spacing
-            const angleStep = (2 * Math.PI) / iconsPerOrbit;
+          {/* Generate Orbits (Lazy Loaded via CSS PlayState) */}
+          <div 
+            className="absolute inset-0 w-full h-full"
+          >
+            {[...Array(orbitCount)].map((_, orbitIdx) => {
+              const size = `${20 + orbitGap * (orbitIdx + 1)}rem`; // equal spacing
+              const angleStep = (2 * Math.PI) / iconsPerOrbit;
 
-            return (
-              <div
-                key={orbitIdx}
-                className="absolute rounded-full border border-dashed border-border/60"
-                style={{
-                  width: size,
-                  height: size,
-                  animation: `spin ${20 + orbitIdx * 10}s linear infinite`,
-                }}
-              >
-                {iconConfigs
-                  .slice(orbitIdx * iconsPerOrbit, orbitIdx * iconsPerOrbit + iconsPerOrbit)
-                  .map((cfg, iconIdx) => {
-                    const angle = iconIdx * angleStep;
-                    const x = (50 + 50 * Math.cos(angle)).toFixed(4);
-                    const y = (50 + 50 * Math.sin(angle)).toFixed(4);
+              return (
+                <div
+                  key={orbitIdx}
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-border/60"
+                  style={{
+                    width: size,
+                    height: size,
+                    animation: `spin ${20 + orbitIdx * 10}s linear infinite`,
+                    animationPlayState: isInView ? 'running' : 'paused'
+                  }}
+                >
+                  {iconConfigs
+                    .slice(orbitIdx * iconsPerOrbit, orbitIdx * iconsPerOrbit + iconsPerOrbit)
+                    .map((cfg, iconIdx) => {
+                      const angle = iconIdx * angleStep;
+                      const x = (50 + 50 * Math.cos(angle)).toFixed(4);
+                      const y = (50 + 50 * Math.sin(angle)).toFixed(4);
 
-                    return (
-                      <div
-                        key={iconIdx}
-                        className="absolute bg-background border border-border rounded-full p-3 shadow-sm flex items-center justify-center"
-                        style={{
-                          left: `${x}%`,
-                          top: `${y}%`,
-                          transform: "translate(-50%, -50%)",
-                          animation: `spinReverse ${20 + orbitIdx * 10}s linear infinite`,
-                        }}
-                      >
-                        {cfg.Icon ? (
+                      return (
+                        <div
+                          key={iconIdx}
+                          className="absolute bg-background border border-border rounded-full p-3 shadow-sm flex items-center justify-center"
+                          style={{
+                            left: `${x}%`,
+                            top: `${y}%`,
+                            transform: "translate(-50%, -50%)",
+                            animation: `spinReverse ${20 + orbitIdx * 10}s linear infinite`,
+                            animationPlayState: isInView ? 'running' : 'paused'
+                          }}
+                        >
                           <cfg.Icon className="w-8 h-8" style={{ color: cfg.color === "#000000" ? "var(--foreground)" : cfg.color }} />
-                        ) : (
-                          <img
-                            src={cfg.img}
-                            alt="icon"
-                            className="w-8 h-8 object-contain"
-                          />
-                        )}
-                      </div>
-                    );
-                  })}
-              </div>
-            );
-          })}
+                        </div>
+                      );
+                    })}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 

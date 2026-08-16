@@ -1,5 +1,6 @@
 import { Search, PenTool, Code, Rocket, Activity } from "lucide-react";
 import { StickyScroll } from "@/components/ui/sticky-scroll-reveal";
+import TextAnimation from "@/components/ui/scroll-text";
 
 const features = [
   {
@@ -40,6 +41,7 @@ const features = [
     title: "Support & Optimize",
     description: "We stay on after launch to monitor performance and refine the system as your lead volume and business grow.",
     icon: Activity,
+    image: "/images/step5.webp",
   },
 ];
 
@@ -65,7 +67,7 @@ const stickyScrollContent = features.map((feature) => ({
 
 export function Solution() {
   return (
-    <section className="w-full bg-background py-24 border-b border-border">
+    <section id="solution" className="w-full bg-background py-24 border-b border-border">
       <div className="container px-4 md:px-6 mx-auto">
 
         {/* Section Header */}
@@ -75,9 +77,12 @@ export function Solution() {
               HOW IT WORKS
             </div>
           </div>
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-white">
-            The blueprint for building your automated ecosystem.
-          </h2>
+          <TextAnimation
+            as="h2"
+            text="The blueprint for building your automated ecosystem."
+            classname="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-white normal-case"
+            direction="up"
+          />
         </div>
 
         <div className="w-full">
